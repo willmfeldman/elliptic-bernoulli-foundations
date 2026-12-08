@@ -41,7 +41,7 @@ dependencies:
     rev: "058378f1033dfd842b52b611497996fc92b28a2f"
   - name: "basic_elliptic_theory"
     url: "https://github.com/willmfeldman/elliptic-schauder-theory"
-    rev: "6a30b0e18bd91fc2546e7594da18a9a1a997d0b7"
+    rev: "64c9da3f2e60687ee6c81337667d831642033d04"
 
 build:
   package_file: "lakefile.toml"

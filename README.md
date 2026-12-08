@@ -144,7 +144,7 @@ The toolchain and dependencies are pinned in `lean-toolchain`, `lakefile.toml` a
   only in `EllipticBernoulli/Harmonic/`. It pulls in aleksandrov-differentiability `v0.5.0` (commit `058378f`),
   [willmfeldman/aleksandrov-differentiability](https://github.com/willmfeldman/aleksandrov-differentiability),
   which this library does not import directly.
-- elliptic-schauder-theory `v0.2.1` (Lake package `basic_elliptic_theory`, commit `6a30b0e`),
+- elliptic-schauder-theory `v0.3.0` (Lake package `basic_elliptic_theory`, commit `64c9da3`),
   [willmfeldman/elliptic-schauder-theory](https://github.com/willmfeldman/elliptic-schauder-theory). It supplies
   regularity up to the flat boundary for the quasilinear conormal problem, and is used only in
   `EllipticBernoulli/Hodograph/` and `EllipticBernoulli/QuantChart/`.

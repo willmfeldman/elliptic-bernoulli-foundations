@@ -144,7 +144,7 @@ The statements are spelled out in full in `Challenge.lean`; they do not refer to
 - Lean: `leanprover/lean4:v4.36.0`
 - Mathlib: `v4.36.0` (`fc4f59e`)
 - viscosity_solns `v0.5.0`, AleksandrovDifferentiability `v0.5.0` and basic_elliptic_theory
-  `v0.2.1`: pinned through the parent `lake-manifest.json`
+  `v0.3.0`: pinned through the parent `lake-manifest.json`
 - Comparator: the toolchain's `lake comparator` (recorded as `engine: "lake comparator"` in
   `formalization.yaml`), so the Lean toolchain pin is also the comparator pin. The release run
   uses `--paranoid`, which also replays the proofs with every checker shipped in the toolchain.
