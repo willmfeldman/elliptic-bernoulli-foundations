@@ -16,9 +16,9 @@ A Lipschitz function on a compact interval is absolutely continuous
 absolutely continuous functions (`AbsolutelyContinuousOnInterval.integral_deriv_eq_sub`) applies.
 This file records the consequences used for radial calculus.
 
-* `LipschitzOnWith.integral_deriv_eq_sub`: `∫_a^b f' = f b - f a`.
+* `LipschitzOnWith.integral_deriv_eq_sub_of_uIcc`: `∫_a^b f' = f b - f a`.
 * `LipschitzOnWith.integral_eq_sub_of_ae_hasDerivAt`: the same with any a.e. derivative `f'`
-  (`AbsolutelyContinuousOnInterval.integral_eq_sub_of_ae_hasDerivAt` for absolutely continuous
+  (`AbsolutelyContinuousOnInterval.integral_eq_sub_of_ae_hasDerivAt_uIoo` for absolutely continuous
   `f`).
 * `LipschitzOnWith.integral_le_sub_of_ae_le`: if `g ≤ f'` a.e., then `∫_a^b g ≤ f b - f a`.
 * `LipschitzOnWith.monotoneOn_of_ae_nonneg`, `LocallyLipschitzOn.monotoneOn_of_ae_nonneg`:
@@ -37,7 +37,8 @@ variable {f : ℝ → ℝ} {a b : ℝ}
 /-- **FTC for absolutely continuous functions, with a given a.e. derivative.** If `f` is
 absolutely continuous on `[a, b]` and has derivative `f' x` at a.e. `x` in `[a, b]`, then
 `∫_a^b f' = f b - f a`. -/
-theorem integral_eq_sub_of_ae_hasDerivAt {f' : ℝ → ℝ} (hf : AbsolutelyContinuousOnInterval f a b)
+theorem integral_eq_sub_of_ae_hasDerivAt_uIoo {f' : ℝ → ℝ}
+    (hf : AbsolutelyContinuousOnInterval f a b)
     (hf' : ∀ᵐ x, x ∈ uIoo a b → HasDerivAt f (f' x) x) :
     ∫ x in a..b, f' x = f b - f a := by
   rw [← hf.integral_deriv_eq_sub]
@@ -57,7 +58,7 @@ variable {f : ℝ → ℝ} {K : ℝ≥0} {a b : ℝ}
 
 /-- **FTC for Lipschitz functions.** If `f` is Lipschitz on `[a, b]`, then
 `∫_a^b f' = f b - f a`. -/
-theorem integral_deriv_eq_sub (hf : LipschitzOnWith K f (uIcc a b)) :
+theorem integral_deriv_eq_sub_of_uIcc (hf : LipschitzOnWith K f (uIcc a b)) :
     ∫ x in a..b, deriv f x = f b - f a :=
   hf.absolutelyContinuousOnInterval.integral_deriv_eq_sub
 
@@ -71,7 +72,7 @@ theorem intervalIntegrable_deriv (hf : LipschitzOnWith K f (uIcc a b)) :
 theorem integral_eq_sub_of_ae_hasDerivAt {f' : ℝ → ℝ} (hf : LipschitzOnWith K f (uIcc a b))
     (hf' : ∀ᵐ x, x ∈ uIoo a b → HasDerivAt f (f' x) x) :
     ∫ x in a..b, f' x = f b - f a :=
-  hf.absolutelyContinuousOnInterval.integral_eq_sub_of_ae_hasDerivAt hf'
+  hf.absolutelyContinuousOnInterval.integral_eq_sub_of_ae_hasDerivAt_uIoo hf'
 
 /-- If `f` is Lipschitz on `[a, b]` with `a ≤ b`, `g` is integrable on `[a, b]`, and
 `g ≤ f'` a.e. on `[a, b]`, then `∫_a^b g ≤ f b - f a`. -/
@@ -79,7 +80,7 @@ theorem integral_le_sub_of_ae_le {g : ℝ → ℝ} (hab : a ≤ b) (hf : Lipschi
     (hg : IntervalIntegrable g volume a b) (hgf : ∀ᵐ x, x ∈ Ioo a b → g x ≤ deriv f x) :
     ∫ x in a..b, g x ≤ f b - f a := by
   have hf' : LipschitzOnWith K f (uIcc a b) := by rwa [uIcc_of_le hab]
-  rw [← hf'.integral_deriv_eq_sub]
+  rw [← hf'.integral_deriv_eq_sub_of_uIcc]
   refine intervalIntegral.integral_mono_ae_restrict hab hg hf'.intervalIntegrable_deriv ?_
   rw [EventuallyLE, ae_restrict_iff' measurableSet_Icc]
   have hb : ∀ᵐ x : ℝ, x ≠ b := volume.ae_ne b

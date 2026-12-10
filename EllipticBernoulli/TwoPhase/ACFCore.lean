@@ -478,7 +478,7 @@ theorem acfIntegral_eq_rpow_mul_setIntegral_add (hd : 1 ≤ d) (hw : LipschitzWi
       have e2 : τ ^ (2 - (d : ℝ)) * τ ^ ((d : ℝ) - 1) = τ := by
         rw [← Real.rpow_add hτ0]; norm_num
       linear_combination ((2 - (d : ℝ)) * radialK w x₀ τ) * e1 + radialQ w x₀ τ * e2
-    have hGr := hG.integral_eq_sub_of_ae_hasDerivAt hGd
+    have hGr := hG.integral_eq_sub_of_ae_hasDerivAt_uIoo hGd
     obtain ⟨KI, hKI⟩ := exists_lipschitzOnWith_acfIntegral hd hw x₀ r
     have hIr := (hKI.mono hsub).integral_eq_sub_of_ae_hasDerivAt
       (f' := fun τ ↦ τ * radialQ w x₀ τ) (by

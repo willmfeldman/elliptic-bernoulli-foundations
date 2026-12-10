@@ -60,6 +60,26 @@ jobs:
             dir="$workspace"; [ -e "$workspace/lakefile.toml" ] || [ -e "$workspace/lakefile.lean" ] || dir=.
             (cd "$dir" && lake build Vocabulary Challenge)   # PARAM: `Vocabulary Challenge` if workspaces have Vocabulary modules (v1.4)
           done
+      # Optional swap. The kernel checkers replay every declaration in one process; a large
+      # certificate development can need more memory than the runner has (one repo peaked near 14 GB),
+      # and an OOM kill reads as a rejection. Prefers /mnt; on / it competes with the /srv copy below.
+      - name: Add swap for the kernel checkers
+        env:
+          SWAP_GB: "0"   # PARAM: GB of swap; "0" adds none. Set only from a measured peak, with the reason recorded
+        run: |
+          set -euo pipefail
+          if [ "$SWAP_GB" = "0" ]; then echo "No swap requested."; exit 0; fi
+          need=$(( (SWAP_GB + 2) * 1024 * 1024 ))
+          dir=/mnt; avail=$(df -Pk "$dir" 2>/dev/null | awk 'NR==2{print $4}' || true)
+          if [ "${avail:-0}" -lt "$need" ]; then dir=; avail=$(df -Pk / | awk 'NR==2{print $4}'); fi
+          if [ "$avail" -lt "$need" ]; then
+            echo "::error::Not enough free disk for ${SWAP_GB} GB of swap"; df -h / /mnt || true; exit 1
+          fi
+          sudo fallocate -l "${SWAP_GB}G" "$dir/comparator.swap"
+          sudo chmod 600 "$dir/comparator.swap"
+          sudo mkswap "$dir/comparator.swap" >/dev/null
+          sudo swapon "$dir/comparator.swap"
+          free -h; swapon --show; df -h / /mnt || true
       # The checkout sits under /home, which the sandbox hides, so the script judges a copy in /srv.
       - name: Run lake comparator on every challenge
         env:

@@ -283,7 +283,8 @@ theorem radialM_sub_eq_integral (hd : 1 ≤ d) (hw : LipschitzWith L w) (x₀ : 
           mul_one, Real.dist_eq, Real.norm_eq_abs]
       rwa [hd] at h
     have hac := (hlip.lipschitzOnWith (s := uIcc t' t)).absolutelyContinuousOnInterval
-    have h := (hac.mul hac).integral_eq_sub_of_ae_hasDerivAt (f' := fun τ ↦ H (x₀ + τ • (ω : E d)))
+    have h := (hac.mul hac).integral_eq_sub_of_ae_hasDerivAt_uIoo
+      (f' := fun τ ↦ H (x₀ + τ • (ω : E d)))
       (by
         filter_upwards [hω] with τ hτ hmem
         rw [uIoo_of_le htt] at hmem
