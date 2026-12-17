@@ -13,6 +13,8 @@ public import Vocabulary.Viscosity
 public import Vocabulary.Regularity
 public import Vocabulary.Variational
 public import Vocabulary.TwoPhase
+public import Vocabulary.Singular
+public import Vocabulary.MonotoneCone
 
 /-!
 # Vocabulary

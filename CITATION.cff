@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this Lean formalization, please cite it using this metadata."
 title: "elliptic-bernoulli-foundations: the elliptic one-phase Bernoulli free boundary problem in Lean"
-version: "0.6.2"
+version: "0.7.0"
 license: "Apache-2.0"
 repository-code: "https://github.com/willmfeldman/elliptic-bernoulli-foundations"
 authors:
@@ -16,7 +16,9 @@ abstract: >-
   quantitative second- and third-derivative bounds, classical solutions, and the classification of
   planar 1-homogeneous inner variational solutions; and, for the two-phase problem, the
   Friedland–Hayman inequality, the Alt–Caffarelli–Friedman and Weiss monotonicity formulas, and
-  the classification of global two-phase minimizers.
+  the classification of global two-phase minimizers; and connectedness of the positive phase,
+  the dimension of the singular set, De Silva–Jerison's gradient bound for monotone free
+  boundaries, and the flatness of monotone one-homogeneous minimizers.
 keywords:
   - Lean
   - Mathlib

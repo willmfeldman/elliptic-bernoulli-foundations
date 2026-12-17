@@ -31,7 +31,11 @@
     "EllipticBernoulli.challenge_twoPhaseClassification",
     "EllipticBernoulli.challenge_weissMonotoneLocal",
     "EllipticBernoulli.challenge_quantFlatChart",
-    "EllipticBernoulli.challenge_quantFlatChartThree"
+    "EllipticBernoulli.challenge_quantFlatChartThree",
+    "EllipticBernoulli.challenge_posSetPreconnected",
+    "EllipticBernoulli.challenge_singularSetDimension",
+    "EllipticBernoulli.challenge_deSilvaJerisonCylinder",
+    "EllipticBernoulli.challenge_monotoneConeFlat"
   ],
   "permitted_axioms": [
     "propext",

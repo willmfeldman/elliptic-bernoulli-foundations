@@ -27,7 +27,10 @@ project:
     variational solutions; and, for the two-phase problem, the
     Friedland–Hayman inequality, the Alt–Caffarelli–Friedman monotonicity
     formula, Weiss monotonicity (globally, and in a ball with rigidity), and
-    the classification of global two-phase minimizers.
+    the classification of global two-phase minimizers; and, for Q ≡ 1,
+    connectedness of the positive phase of global minimizers, the dimension
+    bound for the singular set, the gradient bound for monotone free
+    boundaries, and the flatness of monotone one-homogeneous minimizers.
 
 dependencies:
   - name: "mathlib"
@@ -41,7 +44,7 @@ dependencies:
     rev: "058378f1033dfd842b52b611497996fc92b28a2f"
   - name: "basic_elliptic_theory"
     url: "https://github.com/willmfeldman/elliptic-schauder-theory"
-    rev: "64c9da3f2e60687ee6c81337667d831642033d04"
+    rev: "c0de50fcc89714a932de0ae0d11675cd901d3a02"
 
 build:
   package_file: "lakefile.toml"
@@ -412,6 +415,69 @@ targets:
     challenge: challenges/main-results
     challenge_theorems:
       - EllipticBernoulli.challenge_quantFlatChartThree
+  - id: pos-set-preconnected
+    kind: headline-theorem
+    expected_axioms: [propext, Quot.sound, Classical.choice]
+    title: Connectedness of the positive phase of global minimizers
+    source: "N. Edelen, L. Spolaor, B. Velichkov, A strong maximum principle for minimizers of the one-phase Bernoulli problem, Indiana Univ. Math. J. 73 (2024); arXiv:2205.00401, Theorem 2.3"
+    module: EllipticBernoulli.Singular.Connected.Main
+    declaration: EllipticBernoulli.posSetPreconnected
+    informal: >
+      For d ≥ 2, if u ≥ 0 is continuous on ℝᵈ and a local minimizer of
+      J(v; B) = ∫_B |∇v|² + 1_{v>0} in ℝᵈ, then {u > 0} is connected.
+    challenge: challenges/main-results
+    challenge_theorems:
+      - EllipticBernoulli.challenge_posSetPreconnected
+  - id: singular-set-dimension
+    kind: headline-theorem
+    expected_axioms: [propext, Quot.sound, Classical.choice]
+    title: Dimension of the singular set
+    source: "G. S. Weiss, Partial regularity for a minimum problem with free boundary, J. Geom. Anal. 9 (1999), no. 2, 317–326 (dimension reduction); B. Velichkov, Regularity of the One-phase Free Boundaries, Lecture Notes of the Unione Matematica Italiana 28, Springer, 2023, Chapter 10"
+    module: EllipticBernoulli.Singular.Dimension.Main
+    declaration: EllipticBernoulli.singularSetDimension
+    informal: >
+      Let d ≥ 2 and suppose that, for 1 ≤ j ≤ k, every nonzero, nonnegative,
+      one-homogeneous global minimizer of ∫ |∇v|² + 1_{v>0} in ℝʲ is a
+      half-plane solution. If u ≥ 0 is continuous on an open U ⊆ ℝᵈ and a
+      local minimizer there, then every free-boundary point of u in U is
+      regular when d ≤ k, and the singular set has Hausdorff dimension at
+      most d - k - 1 when k < d.
+    challenge: challenges/main-results
+    challenge_theorems:
+      - EllipticBernoulli.challenge_singularSetDimension
+  - id: de-silva-jerison-cylinder
+    kind: headline-theorem
+    expected_axioms: [propext, Quot.sound, Classical.choice]
+    title: Gradient bound for monotone free boundaries
+    source: "D. De Silva, D. Jerison, A gradient bound for free boundary graphs, Comm. Pure Appl. Math. 64 (2011), no. 4, 538–555; arXiv:1009.4694, Theorem 1.1 (with local minimality in place of fixed boundary data, and a nonempty free boundary)"
+    module: EllipticBernoulli.MonotoneCone.Main
+    declaration: EllipticBernoulli.deSilvaJerisonCylinder
+    informal: >
+      For d ≥ 2 and 0 < ε < L there is C > 0 such that: if u ≥ 0 is continuous
+      on the cylinder C_L with unit axis e, radius 1 and half-height L, a local
+      minimizer of J(v; B) = ∫_B |∇v|² + 1_{v>0} in C_L, non-decreasing along
+      e, and its free boundary is nonempty and lies in C_{L-ε}, then the free
+      boundary is the graph {x · e = φ(x)} of a smooth φ, constant along e,
+      with |∇φ| ≤ C and φ C-Lipschitz on the half-width cylinder.
+    challenge: challenges/main-results
+    challenge_theorems:
+      - EllipticBernoulli.challenge_deSilvaJerisonCylinder
+  - id: monotone-cone-flat
+    kind: headline-theorem
+    expected_axioms: [propext, Quot.sound, Classical.choice]
+    title: Monotone one-homogeneous minimizers are half-plane solutions
+    source: "Consequence of D. De Silva, D. Jerison, A gradient bound for free boundary graphs, Comm. Pure Appl. Math. 64 (2011), no. 4, 538–555; arXiv:1009.4694, Theorem 1.1; assembled here"
+    module: EllipticBernoulli.MonotoneCone.MainCone
+    declaration: EllipticBernoulli.monotoneConeFlat
+    informal: >
+      For d ≥ 2, let U ≥ 0 be continuous, one-homogeneous and a local
+      minimizer of J(v; B) = ∫_B |∇v|² + 1_{v>0} in ℝᵈ. If U is
+      non-decreasing along a unit vector e, U(e) > 0 and -e is not in the
+      closure of {U > 0}, then U(x) = (x · ν)₊ for a unit vector ν, and the
+      origin is a regular free-boundary point.
+    challenge: challenges/main-results
+    challenge_theorems:
+      - EllipticBernoulli.challenge_monotoneConeFlat
 
 comparator:
   smoke_test:

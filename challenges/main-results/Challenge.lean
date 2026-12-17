@@ -11,6 +11,10 @@ public import Vocabulary.Viscosity
 public import Vocabulary.Regularity
 public import Vocabulary.Variational
 public import Vocabulary.TwoPhase
+public import Vocabulary.Singular
+public import Vocabulary.MonotoneCone
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import Mathlib.Topology.EMetricSpace.Lipschitz
 public import Mathlib.MeasureTheory.Integral.Average
 
 @[expose] public section
@@ -26,11 +30,14 @@ regularity of local energy minimizers; the Lipschitz estimate; non-degeneracy; D
 theorem; smooth charts at flat free-boundary points; classical solutions; the planar
 classification of `1`-homogeneous inner variational solutions; the Friedland–Hayman inequality;
 the Alt–Caffarelli–Friedman monotonicity formula; the classification of global two-phase
-minimizers; Weiss monotonicity in a ball; and the quantitative charts at flat free boundaries.
+minimizers; Weiss monotonicity in a ball; the quantitative charts at flat free boundaries;
+connectedness of the positive phase; the dimension of the singular set; the gradient bound for
+monotone free boundaries; and the flatness of monotone one-homogeneous minimizers.
 
 The project vocabulary is restated in `Vocabulary/*.lean`, one module per library file
 (`Basic/Setting.lean`, `Basic/Sobolev.lean`, `Basic/Touching.lean`, `Defs/Viscosity.lean`,
-`Defs/Regularity.lean`, `Defs/Variational.lean`, `Defs/TwoPhase.lean`), with the library's names,
+`Defs/Regularity.lean`, `Defs/Variational.lean`, `Defs/TwoPhase.lean`, `Defs/Singular.lean`,
+`Defs/MonotoneCone.lean`), with the library's names,
 definitions and order. Every file imports Mathlib modules only (the same ones as the library file
 it restates).
 -/
@@ -883,6 +890,109 @@ theorem challenge_quantFlatChartThree :
   sorry
 
 end QuantFlatChartThree
+
+/-!
+### Connectedness of the positive phase
+
+For `d ≥ 2`, the positive phase of a continuous, non-negative local minimizer of
+`J(v; B) = ∫_B |∇v|² + 1_{v>0}` in `ℝᵈ` is preconnected.
+* N. Edelen, L. Spolaor, B. Velichkov, *A strong maximum principle for minimizers of the one-phase
+  Bernoulli problem*, Indiana Univ. Math. J. 73 (2024); arXiv:2205.00401.
+-/
+
+section PosSetPreconnected
+
+open Set
+
+/-- Challenge: the positive phase of a non-negative global minimizer in `ℝᵈ`, `d ≥ 2`, is
+connected (Edelen–Spolaor–Velichkov (2024), Theorem 2.3). -/
+theorem challenge_posSetPreconnected :
+  ∀ {d : ℕ}, 2 ≤ d → ∀ {u : E d → ℝ}, Continuous u → (∀ x, 0 ≤ u x) →
+    IsLocalEnergyMinimizer univ (fun _ ↦ 1) u → IsPreconnected {x | 0 < u x} := by
+  sorry
+
+end PosSetPreconnected
+
+/-!
+### Dimension of the singular set
+
+If one-homogeneous global minimizers in `ℝʲ` are flat for `1 ≤ j ≤ k`, a local minimizer in an
+open `U ⊆ ℝᵈ` has no singular points when `d ≤ k`, and `dimH (singularSet U u) ≤ d - k - 1` when
+`k < d`.
+* G. S. Weiss, *Partial regularity for a minimum problem with free boundary*, J. Geom. Anal. 9
+  (1999), no. 2, 317–326.
+-/
+
+section SingularSetDimension
+
+open Set
+open scoped ENNReal
+
+/-- Challenge: dimension reduction for the singular set (Weiss (1999); Velichkov, Chapter 10). -/
+theorem challenge_singularSetDimension :
+  ∀ {d k : ℕ}, 2 ≤ d → (∀ j, 1 ≤ j → j ≤ k → HomogeneousMinimizersFlatIn j) →
+    ∀ {U : Set (E d)} {u : E d → ℝ}, IsOpen U → ContinuousOn u U → (∀ x ∈ U, 0 ≤ u x) →
+      IsLocalEnergyMinimizer U (fun _ ↦ 1) u →
+      (d ≤ k → singularSet U u = ∅) ∧
+        (k < d → dimH (singularSet U u) ≤ ((d - k - 1 : ℕ) : ℝ≥0∞)) := by
+  sorry
+
+end SingularSetDimension
+
+/-!
+### Gradient bound for monotone free boundaries
+
+A local minimizer in `cylinder e 1 L`, non-decreasing along `e`, with nonempty free boundary in
+`cylinder e 1 (L - ε)`, has a smooth free-boundary graph `{⟪x, e⟫ = φ x}` with `|∇φ| ≤ C(d, L, ε)`
+on the half-width cylinder. Minimality is local, and the free boundary is assumed nonempty.
+* D. De Silva, D. Jerison, *A gradient bound for free boundary graphs*, Comm. Pure Appl. Math. 64
+  (2011), no. 4, 538–555; arXiv:1009.4694.
+-/
+
+section DeSilvaJerisonCylinder
+
+open Set InnerProductSpace
+open scoped ContDiff Gradient
+
+/-- Challenge: the gradient bound for monotone free boundaries in a cylinder (De Silva–Jerison
+(2011), Theorem 1.1). -/
+theorem challenge_deSilvaJerisonCylinder :
+  ∀ {d : ℕ}, 2 ≤ d → ∀ {L ε : ℝ}, 0 < ε → ε < L → ∃ C > 0,
+    ∀ {u : E d → ℝ} {e : E d}, ‖e‖ = 1 →
+      ContinuousOn u (cylinder e 1 L) → (∀ x ∈ cylinder e 1 L, 0 ≤ u x) →
+      IsLocalEnergyMinimizer (cylinder e 1 L) (fun _ ↦ 1) u →
+      (∀ x ∈ cylinder e 1 L, ∀ s : ℝ, 0 ≤ s → x + s • e ∈ cylinder e 1 L → u x ≤ u (x + s • e)) →
+      (freeBoundary u (cylinder e 1 L)).Nonempty →
+      freeBoundary u (cylinder e 1 L) ⊆ cylinder e 1 (L - ε) →
+      ∃ φ : E d → ℝ, ContDiffOn ℝ ∞ φ (cylinder e 1 L) ∧ (∀ x (s : ℝ), φ (x + s • e) = φ x) ∧
+        freeBoundary u (cylinder e 1 L) = {x ∈ cylinder e 1 L | inner ℝ x e = φ x} ∧
+        (∀ x ∈ cylinder e (1 / 2) L, ‖∇ φ x‖ ≤ C) ∧
+        LipschitzOnWith (Real.toNNReal C) φ (cylinder e (1 / 2) L) := by
+  sorry
+
+end DeSilvaJerisonCylinder
+
+/-!
+### Monotone one-homogeneous minimizers
+
+A one-homogeneous global minimizer, non-decreasing along a unit `e`, with `U e > 0` and
+`-e ∉ closure {U > 0}`, is `(x · ν)₊` for a unit `ν` (via De Silva–Jerison (2011), Theorem 1.1).
+-/
+
+section MonotoneConeFlat
+
+open Set InnerProductSpace
+
+/-- Challenge: a monotone one-homogeneous global minimizer is a half-plane solution. -/
+theorem challenge_monotoneConeFlat :
+  ∀ {d : ℕ}, 2 ≤ d → ∀ {U : E d → ℝ} {e : E d}, Continuous U → (∀ x, 0 ≤ U x) →
+    IsLocalEnergyMinimizer univ (fun _ ↦ 1) U → (∀ t : ℝ, 0 < t → ∀ x, U (t • x) = t * U x) →
+    ‖e‖ = 1 → (∀ x, ∀ s : ℝ, 0 ≤ s → U x ≤ U (x + s • e)) → 0 < U e →
+    -e ∉ closure {x | 0 < U x} →
+      IsRegularFreeBoundaryPoint univ U 0 ∧ ∃ ν : E d, ‖ν‖ = 1 ∧ ∀ x, U x = max (inner ℝ x ν) 0 := by
+  sorry
+
+end MonotoneConeFlat
 
 end EllipticBernoulli
 

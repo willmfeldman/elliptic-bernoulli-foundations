@@ -12,12 +12,14 @@ This project is released under the Apache License 2.0 (`LICENSE`).
 | TauCeti, https://github.com/TauCetiProject/TauCeti (commit 90cca67c0c8e91cd30b0d46cb58101f8c5c59236) | Apache-2.0 | © 2026 The Tau Ceti contributors | `EllipticBernoulli/Harmonic/Basic.lean` (Green's identity, weak harmonicity), `EllipticBernoulli/Harmonic/MeanValue.lean` (ball mean value, nested-ball comparison), `EllipticBernoulli/Harmonic/Harnack.lean` (local Harnack inequality) (adapted) |
 | TauCeti, https://github.com/TauCetiProject/TauCeti (commit 91f66a0514e6523efdccddb9e35fb82c96dd6405) | Apache-2.0 | © 2026 The Tau Ceti contributors | `EllipticBernoulli/Harmonic/Affine.lean` (`iteratedFDeriv_comp_linearIsometryEquiv_apply`, `laplacian_comp_linearIsometryEquiv`; adapted; via viscosity-solution-theory v0.2.0 `ViscositySolns/Applications/Laplace/Weyl/LaplacianInvariance.lean`, commit 3a93109) |
 
-Everything else is original to this project. It uses these Lake dependencies as ordinary libraries, with no code
+Everything else is original to this project. The files `EllipticBernoulli/Singular/Isometry.lean` and
+`EllipticBernoulli/Singular/Reduction/*.lean` are adapted from an earlier Apache-2.0 formalization by the same
+author (same copyright holder), as their module docstrings say. It uses these Lake dependencies as ordinary libraries, with no code
 copied:
 - Mathlib;
 - viscosity-solution-theory (https://github.com/willmfeldman/viscosity-solution-theory, v0.5.0), which pulls in
   aleksandrov-differentiability;
-- elliptic-schauder-theory (https://github.com/willmfeldman/elliptic-schauder-theory, v0.3.0, Lake package
+- elliptic-schauder-theory (https://github.com/willmfeldman/elliptic-schauder-theory, v0.4.0, Lake package
   `basic_elliptic_theory`).
 
 All are Apache-2.0.

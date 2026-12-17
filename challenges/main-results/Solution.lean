@@ -22,6 +22,10 @@ public import EllipticBernoulli.TwoPhase.ClassificationMain
 public import EllipticBernoulli.TwoPhase.WeissLocal
 public import EllipticBernoulli.QuantChart.Two
 public import EllipticBernoulli.QuantChart.Three
+public import EllipticBernoulli.Singular.Connected.Main
+public import EllipticBernoulli.Singular.Dimension.Main
+public import EllipticBernoulli.MonotoneCone.Main
+public import EllipticBernoulli.MonotoneCone.MainCone
 
 /-!
 # Solution: the main results of the library
@@ -428,5 +432,66 @@ theorem challenge_quantFlatChartThree :
   quantFlatChartThree
 
 end QuantFlatChartThree
+
+section PosSetPreconnected
+
+open Set
+
+theorem challenge_posSetPreconnected :
+  ∀ {d : ℕ}, 2 ≤ d → ∀ {u : E d → ℝ}, Continuous u → (∀ x, 0 ≤ u x) →
+    IsLocalEnergyMinimizer univ (fun _ ↦ 1) u → IsPreconnected {x | 0 < u x} :=
+  posSetPreconnected
+
+end PosSetPreconnected
+
+section SingularSetDimension
+
+open Set
+open scoped ENNReal
+
+theorem challenge_singularSetDimension :
+  ∀ {d k : ℕ}, 2 ≤ d → (∀ j, 1 ≤ j → j ≤ k → HomogeneousMinimizersFlatIn j) →
+    ∀ {U : Set (E d)} {u : E d → ℝ}, IsOpen U → ContinuousOn u U → (∀ x ∈ U, 0 ≤ u x) →
+      IsLocalEnergyMinimizer U (fun _ ↦ 1) u →
+      (d ≤ k → singularSet U u = ∅) ∧
+        (k < d → dimH (singularSet U u) ≤ ((d - k - 1 : ℕ) : ℝ≥0∞)) :=
+  singularSetDimension
+
+end SingularSetDimension
+
+section DeSilvaJerisonCylinder
+
+open Set InnerProductSpace
+open scoped ContDiff Gradient
+
+theorem challenge_deSilvaJerisonCylinder :
+  ∀ {d : ℕ}, 2 ≤ d → ∀ {L ε : ℝ}, 0 < ε → ε < L → ∃ C > 0,
+    ∀ {u : E d → ℝ} {e : E d}, ‖e‖ = 1 →
+      ContinuousOn u (cylinder e 1 L) → (∀ x ∈ cylinder e 1 L, 0 ≤ u x) →
+      IsLocalEnergyMinimizer (cylinder e 1 L) (fun _ ↦ 1) u →
+      (∀ x ∈ cylinder e 1 L, ∀ s : ℝ, 0 ≤ s → x + s • e ∈ cylinder e 1 L → u x ≤ u (x + s • e)) →
+      (freeBoundary u (cylinder e 1 L)).Nonempty →
+      freeBoundary u (cylinder e 1 L) ⊆ cylinder e 1 (L - ε) →
+      ∃ φ : E d → ℝ, ContDiffOn ℝ ∞ φ (cylinder e 1 L) ∧ (∀ x (s : ℝ), φ (x + s • e) = φ x) ∧
+        freeBoundary u (cylinder e 1 L) = {x ∈ cylinder e 1 L | inner ℝ x e = φ x} ∧
+        (∀ x ∈ cylinder e (1 / 2) L, ‖∇ φ x‖ ≤ C) ∧
+        LipschitzOnWith (Real.toNNReal C) φ (cylinder e (1 / 2) L) :=
+  deSilvaJerisonCylinder
+
+end DeSilvaJerisonCylinder
+
+section MonotoneConeFlat
+
+open Set InnerProductSpace
+
+theorem challenge_monotoneConeFlat :
+  ∀ {d : ℕ}, 2 ≤ d → ∀ {U : E d → ℝ} {e : E d}, Continuous U → (∀ x, 0 ≤ U x) →
+    IsLocalEnergyMinimizer univ (fun _ ↦ 1) U → (∀ t : ℝ, 0 < t → ∀ x, U (t • x) = t * U x) →
+    ‖e‖ = 1 → (∀ x, ∀ s : ℝ, 0 ≤ s → U x ≤ U (x + s • e)) → 0 < U e →
+    -e ∉ closure {x | 0 < U x} →
+      IsRegularFreeBoundaryPoint univ U 0 ∧ ∃ ν : E d, ‖ν‖ = 1 ∧ ∀ x, U x = max (inner ℝ x ν) 0 :=
+  monotoneConeFlat
+
+end MonotoneConeFlat
 
 end EllipticBernoulli

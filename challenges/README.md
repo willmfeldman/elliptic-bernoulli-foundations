@@ -8,7 +8,7 @@ main results. It is a standalone Lake workspace with:
 - `Challenge.lean`: the trusted statement surface, one section per result (see the table below).
   It imports Mathlib modules and its own `Vocabulary/*.lean` only;
 - `Solution.lean`: the solution, importing the library modules that prove the statements;
-- `config.json`: comparator module names, the 30 theorem names and the permitted axioms;
+- `config.json`: comparator module names, the 34 theorem names and the permitted axioms;
 - `lakefile.toml`, `lake-manifest.json` and `lean-toolchain`: workspace metadata pinned through the
   parent project.
 
@@ -57,6 +57,8 @@ and the library's declaration order, one part per library vocabulary file:
 | `Regularity` | `Defs/Regularity.lean` | `blowup`, `IsC1GammaHypersurfaceNear`, `IsClassicalNear`, non-degeneracy, `IsClassicalSolution` |
 | `Variational` | `Defs/Variational.lean` | `innerVarIntegrand`, `IsInnerVarSolution`, directional, obstacle and local energy minimizers |
 | `TwoPhase` | `Defs/TwoPhase.lean` | eigenvalues and characteristic exponents on the sphere (`sphEigenvalue`, `charExponent`, `sphExponent`) and on caps, the ACF functional (`acfIntegral`, `acfPhi`) and `IsACFPair`, the Weiss functional and defect, `twoPlane` |
+| `Singular` | `Defs/Singular.lean` | `IsRegularFreeBoundaryPoint`, `singularSet`, `OneHomogeneousAE`, `FlatAE`, `HomogeneousMinimizersFlatIn` |
+| `MonotoneCone` | `Defs/MonotoneCone.lean` | `cylinder` (the file's other definition, `LipschitzConeFlatIn`, is not used by the statements and is left out) |
 
 Each part drops the library file's theorems and imports the same Mathlib modules as the library
 file. `Challenge.lean` imports the vocabulary modules (it is marked
@@ -94,6 +96,10 @@ file. `Challenge.lean` imports the vocabulary modules (it is marked
 | `WeissLocal` | `WeissMonotoneLocalStatement`: Weiss monotonicity in a ball `B_R(x₀) ⊆ U` for a local minimizer of `∫ \|∇v\|² + 1_{v>0}` in an open `U` that is Lipschitz on the ball and vanishes at `x₀`: `W(s) - W(r) ≥ D(r, s) ≥ 0`, the uniform bound on `\|W\|`, and rigidity: `W(r) = W(s)` forces `1`-homogeneity about `x₀` on the annulus (Weiss (1999)) | `weissMonotoneLocal` |
 | `QuantFlatChart` | `QuantFlatChartStatement`: for `d ≥ 2` there are `ε₀, α, C > 0` such that a continuous local minimizer `u ≥ 0` of `J_1` in `B_1` that is `ε`-close to `(x · e)₊` (`ε ≤ ε₀`) is `max(F, 0)` on `B_{1/2}` for a `C^∞` function `F` with `\|∇F\| = 1` on `{F = 0}`, harmonic where positive, and, on `{F ≥ 0} ∩ B_{1/2}`, `∇F · e ≥ 1/2`, `\|∇F\|, \|D²F\| ≤ C` and `D²F` `α`-Hölder with constant `C` | `quantFlatChart` |
 | `QuantFlatChartThree` | `QuantFlatChartThreeStatement`: the same chart on `B_{1/4}`, with `∇F · e ≥ 1/2` and `\|D³F\| ≤ C₀` on `{F ≥ 0} ∩ B_{1/4}` | `quantFlatChartThree` |
+| `PosSetPreconnected` | `PosSetPreconnectedStatement`: for `d ≥ 2`, the positive phase of a continuous, non-negative local minimizer of `∫ \|∇v\|² + 1_{v>0}` on `ℝᵈ` is preconnected (Edelen–Spolaor–Velichkov, Theorem 2.3) | `posSetPreconnected` |
+| `SingularSetDimension` | `SingularSetDimensionStatement`: if every nonzero, nonnegative, one-homogeneous global minimizer in `ℝʲ` is flat for `1 ≤ j ≤ k` (`HomogeneousMinimizersFlatIn`, almost-everywhere form), a local minimizer in an open `U ⊆ ℝᵈ` has an empty singular set for `d ≤ k`, and `dim_H` of its singular set is at most `d - k - 1` for `k < d` (Weiss; Velichkov, Ch. 10) | `singularSetDimension` |
+| `DeSilvaJerisonCylinder` | `DeSilvaJerisonCylinderStatement`: a local minimizer in the cylinder `cylinder e 1 L`, non-decreasing along `e`, with nonempty free boundary in `cylinder e 1 (L - ε)`, has a free boundary that is the graph of a `C^∞` function `φ`, constant along `e`, with `\|∇φ\| ≤ C` and `φ` `C`-Lipschitz on `cylinder e (1/2) L`, `C = C(d, L, ε)` (De Silva–Jerison, Theorem 1.1, with local minimality in place of fixed boundary data, and the nonempty free boundary the source omits) | `deSilvaJerisonCylinder` |
+| `MonotoneConeFlat` | `MonotoneConeFlatStatement`: a one-homogeneous global minimizer, non-decreasing along a unit `e`, with `U e > 0` and `-e ∉ closure {U > 0}`, is `(x · ν)₊`, and the origin is a regular free-boundary point | `monotoneConeFlat` |
 | `PlanarClassification` | `PlanarHomogeneousClassificationStatement` (after Jerison–Kamburov, §5: the case analysis in the proof of Proposition 5.3, which assumes in addition a Lipschitz, non-degenerate solution that is both viscosity and variational) | `classification_homogeneous_planar` |
 
 In the `Nondegeneracy` section, every constant depends only on the data (`d`, `q₀`, and `K` in the planar
@@ -116,6 +122,10 @@ The statements are spelled out in full in `Challenge.lean`; they do not refer to
   68, Amer. Math. Soc., 2005.
 - D. De Silva, *Free boundary regularity for a problem with right hand side*, Interfaces Free Bound.
   13 (2011), no. 2, 223–238; arXiv:0912.2057.
+- D. De Silva, D. Jerison, *A gradient bound for free boundary graphs*, Comm. Pure Appl. Math. 64
+  (2011), no. 4, 538–555; arXiv:1009.4694.
+- N. Edelen, L. Spolaor, B. Velichkov, *A strong maximum principle for minimizers of the one-phase
+  Bernoulli problem*, Indiana Univ. Math. J. 73 (2024); arXiv:2205.00401.
 - W. M. Feldman, I. C. Kim, N. Požár, *On the geometry of rate-independent droplet evolution*,
   Calc. Var. Partial Differential Equations 65 (2026), no. 10, Paper No. 265; arXiv:2310.03656.
   Result numbers are those of arXiv:2310.03656v2.
@@ -137,14 +147,14 @@ The statements are spelled out in full in `Challenge.lean`; they do not refer to
 - B. Velichkov, *Regularity of the One-phase Free Boundaries*, Lecture Notes of the Unione
   Matematica Italiana 28, Springer, 2023.
 - G. S. Weiss, *Partial regularity for a minimum problem with free boundary*, J. Geom. Anal. 9
-  (1999), 317–326.
+  (1999), no. 2, 317–326.
 
 ## Toolchain
 
 - Lean: `leanprover/lean4:v4.36.0`
 - Mathlib: `v4.36.0` (`fc4f59e`)
 - viscosity_solns `v0.5.0`, AleksandrovDifferentiability `v0.5.0` and basic_elliptic_theory
-  `v0.3.0`: pinned through the parent `lake-manifest.json`
+  `v0.4.0`: pinned through the parent `lake-manifest.json`
 - Comparator: the toolchain's `lake comparator` (recorded as `engine: "lake comparator"` in
   `formalization.yaml`), so the Lean toolchain pin is also the comparator pin. The release run
   uses `--paranoid`, which also replays the proofs with every checker shipped in the toolchain.

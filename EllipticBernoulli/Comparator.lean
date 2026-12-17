@@ -42,6 +42,10 @@ public import EllipticBernoulli.TwoPhase.WeissLocal
 public import EllipticBernoulli.TwoPhase.Homogeneous
 public import EllipticBernoulli.TwoPhase.ClassificationLowDim
 public import EllipticBernoulli.TwoPhase.ClassificationMain
+public import EllipticBernoulli.Singular.Connected.Main
+public import EllipticBernoulli.Singular.Dimension.Main
+public import EllipticBernoulli.MonotoneCone.Main
+public import EllipticBernoulli.MonotoneCone.MainCone
 
 /-!
 # Comparator challenges
@@ -263,5 +267,20 @@ the explicit low-dimensional Friedland–Hayman inequality. -/
 theorem challenge_two_phase_classification_le_four :
     ∀ d : ℕ, d ≤ 4 → TwoPhaseClassificationIn d :=
   fun _ hd ↦ twoPhaseClassificationIn_of_le_four hd
+
+/-- Challenge: connectedness of the positive phase of a global minimizer
+(Edelen–Spolaor–Velichkov (2024), Theorem 2.3). -/
+theorem challenge_pos_set_preconnected : PosSetPreconnectedStatement := posSetPreconnected
+
+/-- Challenge: dimension of the singular set (Weiss (1999)). -/
+theorem challenge_singular_set_dimension : SingularSetDimensionStatement := singularSetDimension
+
+/-- Challenge: gradient bound for monotone free boundaries (De Silva–Jerison (2011),
+Theorem 1.1). -/
+theorem challenge_de_silva_jerison_cylinder : DeSilvaJerisonCylinderStatement :=
+  deSilvaJerisonCylinder
+
+/-- Challenge: monotone one-homogeneous global minimizers are half-plane solutions. -/
+theorem challenge_monotone_cone_flat : MonotoneConeFlatStatement := monotoneConeFlat
 
 end EllipticBernoulli.Comparator

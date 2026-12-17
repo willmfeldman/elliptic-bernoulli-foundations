@@ -18,9 +18,12 @@ with a variable coefficient 0 < Qmin ≤ Q ≤ Qmax. It covers:
 - the classification of planar 1-homogeneous inner variational solutions;
 - for the two-phase problem: the Friedland–Hayman inequality, the Alt–Caffarelli–Friedman monotonicity formula,
   Weiss monotonicity (globally, and in a ball with rigidity), and the classification of global two-phase
-  minimizers.
+  minimizers;
+- for `Q ≡ 1`: connectedness of the positive phase of global minimizers, the dimension of the singular set
+  (Federer's dimension reduction), De Silva–Jerison's gradient bound for monotone free boundaries, and the
+  flatness of monotone one-homogeneous minimizers.
 
-The library has about 58,000 lines of Lean. Every file is a Lean module, and everything lives in the namespace
+The library has about 79,000 lines of Lean. Every file is a Lean module, and everything lives in the namespace
 `EllipticBernoulli`. It is sorry-free, and the headline theorems depend only on the axioms `propext`,
 `Classical.choice` and `Quot.sound`.
 
@@ -64,6 +67,10 @@ certified results in words.
 | Weiss monotonicity in a ball `B_R(x₀) ⊆ U` for local minimizers in `U`, Lipschitz on the ball, with rigidity: equality forces `1`-homogeneity on the annulus | after Weiss | `weissMonotoneLocal` |
 | Lipschitz `1`-homogeneous functions, harmonic in both phases, are two-plane functions | after De Philippis–Spolaor–Velichkov, Lemma 2.2 | `homogeneousTwoPhaseIn` |
 | Global Lipschitz two-phase minimizers that change sign are two-plane functions `a (x·e + c)⁺ - b (x·e + c)⁻`, `a² - b² = 1`, in every dimension (and, for `d ≤ 4`, with the explicit low-dimensional Friedland–Hayman inequality) | after Alt–Caffarelli–Friedman | `twoPhaseClassification`, `twoPhaseClassificationIn_of_le_four` |
+| Connectedness of the positive phase of a non-negative global minimizer, `d ≥ 2` (`Q ≡ 1`) | Edelen–Spolaor–Velichkov, Theorem 2.3 | `posSetPreconnected` |
+| Dimension of the singular set: if one-homogeneous global minimizers in `ℝʲ` are flat for `j ≤ k`, then a local minimizer in `U ⊆ ℝᵈ` has no singular points for `d ≤ k`, and `dim_H` of its singular set is at most `d - k - 1` for `k < d` | Weiss; Velichkov, Ch. 10 | `singularSetDimension` |
+| Gradient bound for monotone free boundaries in a cylinder: the free boundary is a smooth graph with `\|∇φ\| ≤ C(d, L, ε)` on the half-width cylinder | De Silva–Jerison, Theorem 1.1 | `deSilvaJerisonCylinder` |
+| Monotone one-homogeneous global minimizers are half-plane solutions `(x·ν)₊` | after De Silva–Jerison, Theorem 1.1 | `monotoneConeFlat` |
 | Harmonic and viscosity toolkits: Harnack, gradient estimates, Dirichlet problem on a ball, Weyl's lemma, harmonic limits, comparison, stability, lattice operations | standard | see `EllipticBernoulli/Statements/{Harmonic,Viscosity}.lean` |
 
 ## Deviations from the sources
@@ -91,6 +98,11 @@ Where a statement deviates from its source, its docstring says so. The main devi
   pair is harmonic in its positivity sets, where Alt–Caffarelli–Friedman assume subharmonicity in the sense of
   distributions. The first eigenvalue of `Γ ⊆ 𝕊^{d-1}` is an infimum over chordally Lipschitz trial functions vanishing
   off `Γ`, where the sources use `H¹₀(Γ)`.
+- De Silva–Jerison state Theorem 1.1 for a minimizer with fixed boundary data on the cylinder; here minimality is
+  local, which is weaker. The source omits the hypothesis that the free boundary is nonempty, without which the
+  statement fails for `u ≡ 0`; the Lean statement assumes it.
+- The dimension bound for the singular set is stated, as in Weiss, under the hypothesis that one-homogeneous global
+  minimizers are flat in low dimensions (`HomogeneousMinimizersFlatIn`), formulated almost everywhere.
 - The qualitative non-degeneracy and flatness statements have constants that may depend on the solution. The
   quantitative non-degeneracy statements have constants depending only on the data.
 
@@ -117,7 +129,7 @@ Where a statement deviates from its source, its docstring says so. The main devi
 ## Comparator challenges
 
 `challenges/main-results` is a single standalone comparator workspace for the library's main results, checked
-with the toolchain's `lake comparator`. It restates a selection of the headline statements over Mathlib only (30
+with the toolchain's `lake comparator`. It restates a selection of the headline statements over Mathlib only (34
 theorems, in one section per result), and `formalization.yaml` lists them. Every file is a Lean module.
 `Vocabulary/*.lean` restates the library's definitions over Mathlib, `Challenge.lean` states the theorems with
 `sorry`, and `Solution.lean` proves them from the library. See [`challenges/README.md`](challenges/README.md) for
@@ -144,7 +156,7 @@ The toolchain and dependencies are pinned in `lean-toolchain`, `lakefile.toml` a
   only in `EllipticBernoulli/Harmonic/`. It pulls in aleksandrov-differentiability `v0.5.0` (commit `058378f`),
   [willmfeldman/aleksandrov-differentiability](https://github.com/willmfeldman/aleksandrov-differentiability),
   which this library does not import directly.
-- elliptic-schauder-theory `v0.3.0` (Lake package `basic_elliptic_theory`, commit `64c9da3`),
+- elliptic-schauder-theory `v0.4.0` (Lake package `basic_elliptic_theory`, commit `c0de50f`),
   [willmfeldman/elliptic-schauder-theory](https://github.com/willmfeldman/elliptic-schauder-theory). It supplies
   regularity up to the flat boundary for the quasilinear conormal problem, and is used only in
   `EllipticBernoulli/Hodograph/` and `EllipticBernoulli/QuantChart/`.
@@ -192,6 +204,8 @@ lake build
 | `EllipticBernoulli/Blowup/` | Planar classification |
 | `EllipticBernoulli/Sphere/` | Eigenvalues on the sphere, cap eigenvalues, the Friedland–Hayman inequality |
 | `EllipticBernoulli/TwoPhase/` | ACF and Weiss monotonicity, homogeneous two-phase functions, classification of global two-phase minimizers |
+| `EllipticBernoulli/Singular/` | Regular points, compactness of minimizers, dimension reduction, connectedness of the positive phase, the singular set |
+| `EllipticBernoulli/MonotoneCone/` | Boundary Harnack, monotone free boundaries, De Silva–Jerison's gradient bound, monotone cones |
 | `EllipticBernoulli/Registry/` | Reserved for results assumed without proof (empty) |
 | `EllipticBernoulli/Comparator.lean` | Regression restatement of every headline statement |
 | `challenges/`, `formalization.yaml` | The comparator workspace and the theorem manifest |
@@ -210,8 +224,14 @@ lake build
   Soc., 2005.
 - G. De Philippis, L. Spolaor, B. Velichkov, *Regularity of the free boundary for the two-phase Bernoulli problem*,
   Invent. Math. 225 (2021), 347–394; arXiv:1911.02165.
+- D. De Silva, *Existence and regularity of monotone solutions to a free boundary problem*, Amer. J. Math. 131
+  (2009), no. 2, 351–378; arXiv:math/0701416.
+- D. De Silva, D. Jerison, *A gradient bound for free boundary graphs*, Comm. Pure Appl. Math. 64 (2011), no. 4,
+  538–555; arXiv:1009.4694.
 - D. De Silva, *Free boundary regularity for a problem with right hand side*, Interfaces Free Bound. 13 (2011),
   no. 2, 223–238; arXiv:0912.2057.
+- N. Edelen, L. Spolaor, B. Velichkov, *A strong maximum principle for minimizers of the one-phase Bernoulli
+  problem*, Indiana Univ. Math. J. 73 (2024); arXiv:2205.00401.
 - W. M. Feldman, I. C. Kim, N. Požár, *On the geometry of rate-independent droplet evolution*, Calc. Var. Partial
   Differential Equations 65 (2026), no. 10, Paper No. 265; arXiv:2310.03656. Result numbers are those of
   arXiv:2310.03656v2.
@@ -230,7 +250,8 @@ lake build
 - R. T. Seeley, *Extension of `C^∞` functions defined in a half space*, Proc. Amer. Math. Soc. 15 (1964), 625–626.
 - B. Velichkov, *Regularity of the One-phase Free Boundaries*, Lecture Notes of the Unione Matematica Italiana 28,
   Springer, 2023.
-- G. S. Weiss, *Partial regularity for a minimum problem with free boundary*, J. Geom. Anal. 9 (1999), 317–326.
+- G. S. Weiss, *Partial regularity for a minimum problem with free boundary*, J. Geom. Anal. 9 (1999), no. 2,
+  317–326.
 
 Standard results in the toolkits are cited by short key in the docstrings:
 - H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Universitext, Springer, New
@@ -250,7 +271,10 @@ Standard results in the toolkits are cited by short key in the docstrings:
 Some files contain code adapted from other Apache-2.0 Lean projects: TauCeti
 (<https://github.com/TauCetiProject/TauCeti>) and EllipticPDE
 (<https://github.com/alejandro-soto-franco/EllipticPDE>). Each such file keeps the upstream copyright line and has a
-`## Provenance` section. [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) lists them.
+`## Provenance` section. [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) lists them. The dimension-reduction
+files `EllipticBernoulli/Singular/Isometry.lean` and `EllipticBernoulli/Singular/Reduction/` (cone splitting,
+products, slices, suspensions, translation invariance) are adapted from an earlier Apache-2.0 formalization by the
+same author, and say so in their module docstrings.
 
 The Lean proofs were written by AI coding agents (Claude, by Anthropic) under the author's mathematical direction and
 review. The theorem statements and proof routes were reviewed by the author. Correctness rests on Lean's kernel
